@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
 from spack.package import *
-import spack.deptypes as dt
+from spack_repo.builtin.build_systems.generic import Package
 
 
 class Autotools(Package):
@@ -11,9 +11,9 @@ class Autotools(Package):
 
     has_code = False
     version("master")
-    depends_on("autoconf", type=dt.ALL_TYPES)
-    depends_on("automake", type=dt.ALL_TYPES)
-    depends_on("libtool", type=dt.ALL_TYPES)
+    depends_on("autoconf", type=("build", "link", "run", "test"))
+    depends_on("automake", type=("build", "link", "run", "test"))
+    depends_on("libtool", type=("build", "link", "run", "test"))
 
     def do_stage(self):
         mkdirp(self.stage.source_path)
